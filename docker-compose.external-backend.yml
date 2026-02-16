@@ -1,0 +1,34 @@
+# OPÇÃO 2: Conectar à mesma rede Docker do backend Spring Boot
+
+# PASSO A PASSO:
+# 1. Descubra a rede do backend:
+#    docker network ls
+#    docker inspect <nome-do-container-backend> | findstr NetworkMode
+#
+# 2. Descubra o nome do container do backend:
+#    docker ps | findstr 8081
+#
+# 3. Atualize o nginx.conf trocando "host.docker.internal:8081"
+#    pelo nome do container do backend (ex: "meu-backend-spring:8081")
+#
+# 4. Atualize abaixo com o nome correto da rede e execute:
+#    docker-compose -f docker-compose.external-backend.yml up --build
+
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boletim-frontend
+    ports:
+      - "4200:80"
+    networks:
+      - backend-network
+    restart: unless-stopped
+
+networks:
+  backend-network:
+    external: true
+    name: nome-da-rede-do-backend  # SUBSTITUA pelo nome real da rede

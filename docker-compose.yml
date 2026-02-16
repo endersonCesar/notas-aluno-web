@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boletim-frontend
+    ports:
+      - "4200:80"
+    # Adiciona DNS para acessar o host do Docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+# Nota: O backend Spring Boot já está rodando em outro container
+# Este docker-compose apenas inicia o frontend que se conecta ao backend via host.docker.internal:8081

@@ -1,59 +1,69 @@
-# BoletimApp
+# Boletim App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.2.
+Sistema de lançamento de notas para alunos desenvolvido com Angular 20.
 
-## Development server
+##  Pré-requisitos
 
-To start a local development server, run:
+- Node.js 20+ e npm
+- Backend Spring Boot rodando em `http://localhost:8081`
+- Docker (opcional, apenas para rodar via container)
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+##  Rodar em Desenvolvimento
 
 ```bash
-ng generate component component-name
+
+npm install
+
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Acesse: **http://localhost:4200**
+
+##  Rodar com Docker
 
 ```bash
-ng generate --help
+
+docker-compose up --build
+
+docker-compose down
 ```
 
-## Building
+Acesse: **http://localhost:4200**
 
-To build the project run:
+**Nota:** O backend Spring Boot deve estar rodando em `http://localhost:8081`
+
+##  Comandos Úteis
 
 ```bash
-ng build
+npm run build
+
+docker-compose logs -f
+
+
+docker-compose build --no-cache
+docker-compose up
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+##  Funcionalidades
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+-  Listagem de alunos e avaliações
+-  Lançamento de notas (0-10, máximo 2 casas decimais)
+-  Cálculo automático de média ponderada
+-  Validação de notas em tempo real
+-  Alertas customizados
+-  Desabilita botão salvar quando há notas inválidas
 
-```bash
-ng test
-```
+##  API Backend
 
-## Running end-to-end tests
+O frontend se conecta ao backend Spring Boot:
 
-For end-to-end (e2e) testing, run:
+- **GET** `/api/boletim` - Busca alunos, avaliações e notas
+- **POST** `/api/boletim` - Salva notas
 
-```bash
-ng e2e
-```
+##  Tecnologias
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Angular 20
+- TypeScript
+- Docker + Nginx (produção)
+- HttpClient para comunicação com API
